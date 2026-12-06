@@ -1,0 +1,7 @@
+# No third-party Python packages are currently required by the
+# reviewed application source files.
+#
+# Python: 3.8 or later
+#
+# System dependency:
+# Net-SNMP command-line utilities.

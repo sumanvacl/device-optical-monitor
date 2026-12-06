@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.htpasswd
+auth/
+telegram.conf
+
+# SNMP configuration
+snmpconf/
+snmpconf-*/
+
+# Runtime data
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite-journal
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.swp
+*.swo
+
+# Backups
+backups/
+*.bak
+*.backup
+*.old
+*.orig
+*~
+
+# OS files
+.DS_Store
