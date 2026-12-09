@@ -32,10 +32,10 @@ The current implementation collects `ifOperStatus`. Administrative status (`ifAd
 
 - Backbone-Core-1-Cisco-Nexus-3k
 - Backbone-Core-2-Cisco-Nexus-3k
-- Backbone-Core-3-100G
+- Backbone-Core-3-Cisco-Nexus9K-100G
 - Backbone-Core-Huawei-100G
 - Core-Upstream-Cisco-Nexus-9k-100G
-- Panthapath-NX9K-100G
+- Panthapath-Core-Cisco-Nexus9K-100G
 - Backbone-Core-MikroTik-CRS-317
 
 Device IP addresses and SNMP credentials are deployment-specific and excluded from this repository.
