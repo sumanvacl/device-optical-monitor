@@ -1,4 +1,4 @@
-# Nexus Optical & Interface Monitoring System
+# Network Device Optical & Interface Monitoring System
 
 A Python-based network monitoring application for optical transceiver sensors and physical network interface status across multiple network devices.
 
