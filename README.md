@@ -24,7 +24,7 @@ The current implementation collects `ifOperStatus`. Administrative status (`ifAd
 ### Dashboard
 - Python HTTP server.
 - Embedded HTML, CSS and JavaScript.
-- Six configured network devices.
+- Seven monitored network devices.
 - JSON-based dashboard endpoints.
 - Default listening address: `127.0.0.1:8088`.
 
@@ -33,9 +33,10 @@ The current implementation collects `ifOperStatus`. Administrative status (`ifAd
 - Backbone-Core-1
 - Backbone-Core-2
 - Backbone-Core-3-100G
-- Backbone-Felicity-1
+- Backbone-Core-Huawei-100G
 - Core-Upstream
 - Panthapath-NX9K-100G
+- Backbone-Core-MikroTik-CRS-317
 
 Device IP addresses and SNMP credentials are deployment-specific and excluded from this repository.
 
