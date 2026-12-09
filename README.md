@@ -30,8 +30,8 @@ The current implementation collects `ifOperStatus`. Administrative status (`ifAd
 
 ## Monitored Devices
 
-- Backbone-Core-1
-- Backbone-Core-2
+- Backbone-Core-1-Cisco-Nexus-3k
+- Backbone-Core-2-Cisco-Nexus-3k
 - Backbone-Core-3-100G
 - Backbone-Core-Huawei-100G
 - Core-Upstream-Cisco-Nexus-9k-100G
