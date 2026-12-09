@@ -34,7 +34,7 @@ The current implementation collects `ifOperStatus`. Administrative status (`ifAd
 - Backbone-Core-2
 - Backbone-Core-3-100G
 - Backbone-Core-Huawei-100G
-- Core-Upstream
+- Core-Upstream-Cisco-Nexus-9k-100G
 - Panthapath-NX9K-100G
 - Backbone-Core-MikroTik-CRS-317
 
