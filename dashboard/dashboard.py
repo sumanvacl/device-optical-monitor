@@ -48,6 +48,12 @@ DEVICES = {
         "ip": "172.28.28.21",
         "prefix": "panthapath-nx9k-100g:",
         "snmp_config": "/opt/nexus-optical-monitor/snmpconf-panthapath-nx9k"
+    },
+    "backbone-core-crs-317-scl": {
+        "name": "Backbone-Core-CRS-317-SCL",
+        "ip": "172.28.29.10",
+        "prefix": "backbone-core-crs-317-scl:",
+        "snmp_config": "/opt/nexus-optical-monitor/snmpconf-backbone-core-crs-317-scl"
     }
 }
 
@@ -158,6 +164,10 @@ Core-Upstream
 <button class="tab" id="tabPanthapath"
  onclick="selectDevice('panthapath-nx9k-100g')">
 Panthapath-NX9k-100G
+</button>
+<button class="tab" id="tabCRS317"
+ onclick="selectDevice('backbone-core-crs-317-scl')">
+Backbone-Core-CRS-317-SCL
 </button>
 </div>
 
@@ -278,6 +288,8 @@ function selectDevice(device){
    "active",device==="core-upstream");
  document.getElementById("tabPanthapath").classList.toggle(
    "active",device==="panthapath-nx9k-100g");
+ document.getElementById("tabCRS317").classList.toggle(
+   "active",device==="backbone-core-crs-317-scl");
 
  document.getElementById("rows").innerHTML=
    '<tr><td colspan="12">Loading...</td></tr>';
@@ -587,7 +599,16 @@ def get_interface_map(device):
         interface_map = {
             name: values["ifAlias"].get(index, "")
             for index, name in values["ifName"].items()
-            if name.startswith("Ethernet")
+            if (
+                name.startswith("Ethernet")
+                or (
+                    device == "backbone-core-crs-317-scl"
+                    and (
+                        re.match(r"^sfp-sfpplus[0-9]+(?:-.+)?$", name)
+                        or re.match(r"^ether[0-9]+$", name)
+                    )
+                )
+            )
         }
 
         SNMP_CACHE[device] = (now + 60, interface_map)
@@ -664,6 +685,7 @@ def get_sensors(device):
                   AND s.sensor_index NOT LIKE 'backbone-felicity-1:%'
                   AND s.sensor_index NOT LIKE 'core-upstream:%'
                   AND s.sensor_index NOT LIKE 'panthapath-nx9k-100g:%'
+                  AND s.sensor_index NOT LIKE 'backbone-core-crs-317-scl:%'
                   AND r.id=(
                     SELECT MAX(id) FROM readings
                     WHERE sensor_index=s.sensor_index
@@ -702,22 +724,36 @@ def get_sensors(device):
         )
         counts[state] = counts.get(state, 0) + 1
 
-        match = re.match(
-            r"^(Ethernet\d+/\d+)(?:\s+Lane\s+(\d+))?\s*(.*)$",
-            row["name"]
-        )
-
-        if match:
-            interface = match.group(1)
-            lane = match.group(2)
-            sensor_label = match.group(3).strip()
-            if lane:
-                sensor_label = "Lane " + lane + " " + sensor_label
-            description = interface_map.get(interface, "")
+        if device == "backbone-core-crs-317-scl":
+            match = re.match(
+                r"^(sfp-sfpplus[0-9]+(?:-[^\s]+)?)(?:\s+(.*))?$",
+                row["name"]
+            )
+            if match:
+                interface = match.group(1)
+                sensor_label = (match.group(2) or "").strip() or row["name"]
+                description = interface_map.get(interface, "")
+            else:
+                interface = ""
+                sensor_label = row["name"]
+                description = ""
         else:
-            interface = ""
-            sensor_label = row["name"]
-            description = ""
+            match = re.match(
+                r"^(Ethernet\d+/\d+)(?:\s+Lane\s+(\d+))?\s*(.*)$",
+                row["name"]
+            )
+
+            if match:
+                interface = match.group(1)
+                lane = match.group(2)
+                sensor_label = match.group(3).strip()
+                if lane:
+                    sensor_label = "Lane " + lane + " " + sensor_label
+                description = interface_map.get(interface, "")
+            else:
+                interface = ""
+                sensor_label = row["name"]
+                description = ""
 
         result.append({
             "index": row["sensor_index"],
@@ -934,7 +970,10 @@ def get_interface_status(device):
 
     values = {key: {} for key in columns}
 
-    transceiver_map = get_transceiver_map(device)
+    transceiver_map = (
+        {} if device == "backbone-core-crs-317-scl"
+        else get_transceiver_map(device)
+    )
 
     try:
         for key, oid in columns.items():
@@ -973,7 +1012,13 @@ def get_interface_status(device):
         interfaces = []
 
         for index, name in values["name"].items():
-            if not name.startswith("Ethernet"):
+            if device == "backbone-core-crs-317-scl":
+                if not (
+                    re.match(r"^sfp-sfpplus[0-9]+(?:-.+)?$", name)
+                    or re.match(r"^ether[0-9]+$", name)
+                ):
+                    continue
+            elif not name.startswith("Ethernet"):
                 continue
 
             admin = values["admin"].get(index)
